@@ -30,13 +30,21 @@ The plugin can run if only one hook is available.
 4. Edit `config.yml`.
 5. Restart the server.
 
+## Quick Setup
+
+1. Install `GrimAC`.
+2. Start the server and confirm `/sus` opens with Grim data.
+3. If you also use `TotemGuard`, install it and restart.
+4. Tune `settings.max-workers`, cache TTL values, and GUI text in `config.yml`.
+5. Give staff the required permissions.
+
 ## Commands
 
 - `/sus` - Open the suspect GUI.
 - `/sus search <player>` - Open the GUI filtered to one player.
 - `/sus reload` - Reload plugin config and reinitialize hooks.
 
-## Permissions
+## Permission
 
 - `marissus.use` - Open and use the suspect GUI.
 - `marissus.reload` - Reload the plugin.
@@ -51,6 +59,17 @@ The suspect GUI supports:
 - refresh button
 - sort mode button
 - check filter button
+
+## What The GUI Shows
+
+Each suspect entry includes:
+
+- player name
+- source plugin list
+- check list
+- total flags
+- most recent flag time
+- action hints for teleport and flag cleanup
 
 ## Configuration Notes
 
@@ -78,8 +97,13 @@ MarisSus also merges TotemGuard suspect data when TotemGuard is present and read
 - `config.yml` - Main settings, GUI text, and messages.
 - `plugin.yml` - Bukkit command and permission metadata.
 
+## Common Mistakes
+
+- Installing neither GrimAC nor TotemGuard makes `/sus` unusable.
+- Very small worker counts can make refresh feel sluggish on busy servers.
+- Expecting offline suspects to remain visible is wrong: the plugin only shows online players present in the current snapshot.
+
 ## Notes
 
 - This plugin is marked as Folia supported.
-- The plugin only shows online players that still exist in the current suspect snapshot.
-- If both hooks are unavailable, `/sus` will refuse to open and return a message instead.
+- If both hooks are unavailable, `/sus` refuses to open and returns the configured warning.
