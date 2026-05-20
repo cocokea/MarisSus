@@ -23,7 +23,10 @@ public final class MarisSusPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        
         saveDefaultConfig();
+        MarisPluginStartup.bootstrap(this, "cocokea/MarisSus");
+saveDefaultConfig();
         initializeComponents();
         getLogger().info("MarisSus enabled.");
     }

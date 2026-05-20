@@ -1,3 +1,5 @@
+update-checker: true
+
 settings:
   max-workers: 2
   sqlite-poll-ticks: 40
